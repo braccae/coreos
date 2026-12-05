@@ -483,7 +483,9 @@ install-uv:
 # Install rclone via the official upstream installer
 [group('alma-base')]
 install-rclone:
-    curl -fsSL https://rclone.org/install.sh | bash
+    curl -fsSL https://rclone.org/install.sh | bash && \
+        ln -s /usr/bin/rclone /sbin/mount.rclone && \
+        ln -s /usr/bin/rclone /usr/bin/rclonefs
 
 # Install Wazuh agent and relocate /var/ossec to /usr/ossec for bootc immutability
 [group('alma-base')]
